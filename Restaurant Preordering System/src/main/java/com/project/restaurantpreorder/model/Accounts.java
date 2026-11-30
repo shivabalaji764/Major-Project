@@ -58,10 +58,14 @@ public class Accounts {
     @Column(name = "updated_at", nullable = false)
     private LocalDateTime updatedAt;
 
-    @OneToOne(
-            mappedBy = "account"
-    )
+    @OneToOne(mappedBy = "account")
     private CustomerProfile customerProfile;
+
+    @OneToOne(mappedBy = "account")
+    private AdminProfile adminProfile;
+
+    @OneToOne(mappedBy = "account")
+    private RestaurantProfile restaurantProfile;
 
 
 
