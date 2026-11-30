@@ -59,9 +59,7 @@ public class Accounts {
     private LocalDateTime updatedAt;
 
     @OneToOne(
-            mappedBy = "account",
-            cascade = CascadeType.ALL,
-            orphanRemoval = true
+            mappedBy = "account"
     )
     private CustomerProfile customerProfile;
 

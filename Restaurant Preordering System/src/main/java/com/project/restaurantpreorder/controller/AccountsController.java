@@ -42,7 +42,6 @@ public class AccountsController {
             LoginResponseDTO response = accountsService.verify(account);
             return ResponseEntity.status(200).body(response);
         }catch (Exception e){
-            System.out.println(e.getMessage());
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
         }
     }
