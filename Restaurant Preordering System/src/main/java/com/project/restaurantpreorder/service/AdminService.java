@@ -44,6 +44,14 @@ public class AdminService {
                 .account(account)
                 .accountId(account.getId())
                 .name(restaurant.getName())
+                .address(restaurant.getAddress())
+                .closingTime(restaurant.getClosingTime())
+                .FSSAILicNo(restaurant.getFSSAILicNo())
+                .GSTNumber(restaurant.getGSTNumber())
+                .latitude(restaurant.getLatitude())
+                .longitude(restaurant.getLongitude())
+                .legalName(restaurant.getLegalName())
+                .openDays(restaurant.getOpenDays())
                 .build();
     }
 }

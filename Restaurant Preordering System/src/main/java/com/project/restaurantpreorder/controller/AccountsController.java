@@ -1,24 +1,30 @@
 package com.project.restaurantpreorder.controller;
 
 import com.project.restaurantpreorder.dto.LoginDTO;
-import com.project.restaurantpreorder.dto.LoginResponseDTO;
 import com.project.restaurantpreorder.dto.RegistrationDTO;
+import com.project.restaurantpreorder.dto.RestaurantDTO;
 import com.project.restaurantpreorder.service.AccountsService;
+import com.project.restaurantpreorder.service.RestaurantService;
+import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 @RestController
 @RequestMapping("/customer")
 public class AccountsController {
 
     private final AccountsService accountsService;
+    private final RestaurantService restaurantService;
 
     private static final BCryptPasswordEncoder encoder = new BCryptPasswordEncoder(12);
 
-    public AccountsController(AccountsService accountsService){
+    public AccountsController(AccountsService accountsService, RestaurantService restaurantService){
         this.accountsService = accountsService;
+        this.restaurantService = restaurantService;
     }
 
     @PostMapping("/register")
@@ -37,10 +43,19 @@ public class AccountsController {
     }
 
     @PostMapping("/login")
-    public ResponseEntity<LoginResponseDTO> login(@RequestBody LoginDTO account){
+    public ResponseEntity<?> login(@RequestBody LoginDTO account){
         try{
-            LoginResponseDTO response = accountsService.verify(account);
-            return ResponseEntity.status(200).body(response);
+            String bearer = accountsService.verify(account);
+
+            HttpHeaders headers = new HttpHeaders();
+            headers.setBearerAuth(bearer);
+
+            List<RestaurantDTO> restaurants = restaurantService.getRestaurants();
+
+            return ResponseEntity
+                    .status(200)
+                    .headers(headers)
+                    .build();
         }catch (Exception e){
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
         }

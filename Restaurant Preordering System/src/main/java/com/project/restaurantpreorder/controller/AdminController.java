@@ -4,6 +4,7 @@ import com.project.restaurantpreorder.dto.RestaurantRegistrationDTO;
 import com.project.restaurantpreorder.service.AdminService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -15,6 +16,8 @@ public class AdminController {
 
     private final AdminService adminService;
 
+    private static final BCryptPasswordEncoder encoder = new BCryptPasswordEncoder(12);
+
     public AdminController(AdminService adminService){
         this.adminService = adminService;
     }
@@ -22,6 +25,7 @@ public class AdminController {
     @PostMapping("/addrestaurant")
     public ResponseEntity<?> addRestaurant(@RequestBody RestaurantRegistrationDTO account){
         try{
+            account.setPassword(encoder.encode(account.getPassword()));
             adminService.addRestaurant(account);
             return ResponseEntity.ok().build();
         } catch (Exception e){

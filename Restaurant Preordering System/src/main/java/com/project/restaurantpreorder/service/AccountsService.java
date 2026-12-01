@@ -2,7 +2,6 @@ package com.project.restaurantpreorder.service;
 
 
 import com.project.restaurantpreorder.dto.LoginDTO;
-import com.project.restaurantpreorder.dto.LoginResponseDTO;
 import com.project.restaurantpreorder.dto.RegistrationDTO;
 import com.project.restaurantpreorder.model.Accounts;
 import com.project.restaurantpreorder.model.CustomerProfile;
@@ -61,7 +60,7 @@ public class AccountsService {
                 .build();
     }
 
-    public LoginResponseDTO verify(LoginDTO login) {
+    public String verify(LoginDTO login) {
         Authentication authentication = authenticationManager.authenticate(
             new UsernamePasswordAuthenticationToken(login.getEmail(), login.getPassword())
         );
@@ -69,12 +68,7 @@ public class AccountsService {
         if(authentication.isAuthenticated()){
             Accounts account = accountsRepository.findByEmail(login.getEmail())
                     .orElseThrow(()->new RuntimeException("Account Not Found"));
-            String token = jwtService.generateToken(account.getId(), account.getEmail(), account.getRole().toString());
-            return LoginResponseDTO.builder()
-                    .bearer(token)
-                    .id(account.getId())
-                    .role(account.getRole().toString())
-                    .build();
+            return jwtService.generateToken(account.getId(), account.getEmail(), account.getRole().toString());
         }
         throw new RuntimeException("InValid Credentials");
     }
