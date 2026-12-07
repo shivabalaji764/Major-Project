@@ -1,4 +1,4 @@
-package com.project.restaurantpreorder.dto;
+package com.project.restaurantpreorder.dto.response;
 
 import lombok.*;
 

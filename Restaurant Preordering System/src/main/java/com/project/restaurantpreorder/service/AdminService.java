@@ -1,6 +1,6 @@
 package com.project.restaurantpreorder.service;
 
-import com.project.restaurantpreorder.dto.RestaurantRegistrationDTO;
+import com.project.restaurantpreorder.dto.request.RestaurantRegistrationDTO;
 import com.project.restaurantpreorder.model.Accounts;
 import com.project.restaurantpreorder.model.RestaurantProfile;
 import com.project.restaurantpreorder.model.enums.Role;

@@ -29,11 +29,12 @@ public class JWTService {
         }
     }
 
-    public String generateToken(Long id, String userName, String role){
+    public String generateToken(Long id, String userName, String role, Long addressId){
         Map<String, Object> claims = new HashMap<>();
         return Jwts.builder()
                 .claim("id", id)
                 .claim("role", role)
+                .claim("addressId", addressId)
                 .claims()
                 .add(claims)
                 .subject(userName)
@@ -78,5 +79,20 @@ public class JWTService {
 
     private Date extractExpiration(String token) {
         return extractClaim(token, Claims::getExpiration);
+    }
+
+    public Long extractAccountId(String token) {
+        Claims claims = extractAllClaims(token);
+        return claims.get("id", Long.class);
+    }
+
+    public String extractRole(String token) {
+        Claims claims = extractAllClaims(token);
+        return claims.get("role", String.class);
+    }
+
+    public Long extractAddressId(String token) {
+        Claims claims = extractAllClaims(token);
+        return claims.get("addressId", Long.class);
     }
 }

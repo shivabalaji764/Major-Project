@@ -3,6 +3,8 @@ package com.project.restaurantpreorder.model;
 import jakarta.persistence.*;
 import lombok.*;
 
+import java.util.List;
+
 @Entity
 @Table(name = "customer_profiles")
 @Getter
@@ -21,15 +23,16 @@ public class CustomerProfile {
     @JoinColumn(name = "account_id")
     private Accounts account;
 
+    @OneToMany(fetch = FetchType.LAZY)
+    private List<Address> address;
+
     @Column(name = "first_name", nullable = false, length = 100)
     private String firstName;
 
     @Column(name = "last_name", nullable = false, length = 100)
     private String lastName;
 
-    @Column(
-            name = "veg"
-    )
+    @Column(name = "veg")
     private Boolean veg;
 
     @Column(name = "loyalty_points", nullable = false)

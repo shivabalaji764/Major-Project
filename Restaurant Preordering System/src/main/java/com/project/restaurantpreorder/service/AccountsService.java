@@ -1,9 +1,11 @@
 package com.project.restaurantpreorder.service;
 
 
-import com.project.restaurantpreorder.dto.LoginDTO;
-import com.project.restaurantpreorder.dto.RegistrationDTO;
+import com.project.restaurantpreorder.dto.request.LoginDTO;
+import com.project.restaurantpreorder.dto.response.LoginResponseDTO;
+import com.project.restaurantpreorder.dto.request.RegistrationDTO;
 import com.project.restaurantpreorder.model.Accounts;
+import com.project.restaurantpreorder.model.Address;
 import com.project.restaurantpreorder.model.CustomerProfile;
 import com.project.restaurantpreorder.model.enums.Role;
 import com.project.restaurantpreorder.repository.AccountsRepository;
@@ -60,7 +62,7 @@ public class AccountsService {
                 .build();
     }
 
-    public String verify(LoginDTO login) {
+    public LoginResponseDTO verify(LoginDTO login) {
         Authentication authentication = authenticationManager.authenticate(
             new UsernamePasswordAuthenticationToken(login.getEmail(), login.getPassword())
         );
@@ -68,7 +70,22 @@ public class AccountsService {
         if(authentication.isAuthenticated()){
             Accounts account = accountsRepository.findByEmail(login.getEmail())
                     .orElseThrow(()->new RuntimeException("Account Not Found"));
-            return jwtService.generateToken(account.getId(), account.getEmail(), account.getRole().toString());
+            LoginResponseDTO loginResponseDTO = new LoginResponseDTO();
+            if(account.getRole().toString().equals("Customer")) {
+                loginResponseDTO.setRole("Customer");
+                Long addressId = null;
+                for(Address address: account.getCustomerProfile().getAddress()){
+                    if(address.getIsDefault()){
+                        addressId = address.getId();
+                    }
+                }
+                loginResponseDTO.setAddressAvailable(addressId!=null);
+                loginResponseDTO.setBearer(jwtService.generateToken(account.getId(), account.getEmail(), account.getRole().toString(), addressId));
+                return loginResponseDTO;
+            }
+            loginResponseDTO.setRole(account.getRole().toString());
+            loginResponseDTO.setBearer(jwtService.generateToken(account.getId(), account.getEmail(), account.getRole().toString(), null));
+            return loginResponseDTO;
         }
         throw new RuntimeException("InValid Credentials");
     }

@@ -1,6 +1,6 @@
 package com.project.restaurantpreorder.controller;
 
-import com.project.restaurantpreorder.dto.RestaurantRegistrationDTO;
+import com.project.restaurantpreorder.dto.request.RestaurantRegistrationDTO;
 import com.project.restaurantpreorder.service.AdminService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
