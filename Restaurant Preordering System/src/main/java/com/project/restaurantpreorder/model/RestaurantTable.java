@@ -36,4 +36,9 @@ public class RestaurantTable {
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
     private TableStatus status;
+
+    @PrePersist
+    protected void onCreate(){
+        status = TableStatus.ACTIVE;
+    }
 }

@@ -8,7 +8,6 @@ import org.hibernate.type.SqlTypes;
 import java.math.BigDecimal;
 import java.time.DayOfWeek;
 import java.time.LocalTime;
-import java.util.ArrayList;
 import java.util.List;
 
 @Entity
@@ -70,12 +69,6 @@ public class RestaurantProfile {
 
     @Column(name = "rating")
     private BigDecimal rating;
-
-    @OneToMany(mappedBy = "restaurant", cascade = CascadeType.ALL, orphanRemoval = true)
-    private List<MenuItem> menuItems = new ArrayList<>();
-
-    @OneToMany(mappedBy = "restaurant", cascade = CascadeType.ALL, orphanRemoval = true)
-    private List<RestaurantTable> tables = new ArrayList<>();
 
     @PrePersist
     protected void onCreate(){

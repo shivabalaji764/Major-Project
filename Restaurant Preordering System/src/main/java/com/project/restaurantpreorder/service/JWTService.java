@@ -81,6 +81,22 @@ public class JWTService {
         return extractClaim(token, Claims::getExpiration);
     }
 
+    public Long getAccountId(String authToken) {
+        String token = null;
+        Long id = null;
+
+        if(authToken!=null && authToken.startsWith("Bearer ")){
+            token =authToken.substring(7);
+        }
+        if(token!=null){
+            id = extractAccountId(token);
+        }
+        if(id==null){
+            throw new RuntimeException("Error in identifying user, please login in again");
+        }
+        return id;
+    }
+
     public Long extractAccountId(String token) {
         Claims claims = extractAllClaims(token);
         return claims.get("id", Long.class);
