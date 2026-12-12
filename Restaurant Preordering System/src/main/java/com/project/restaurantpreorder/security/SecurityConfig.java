@@ -35,7 +35,7 @@ public class SecurityConfig {
         return httpSecurity
                 .csrf(AbstractHttpConfigurer::disable)
                 .authorizeHttpRequests(request -> request
-                        .requestMatchers("/customer/register", "/customer/login")
+                        .requestMatchers("/api/register", "/api/login")
                         .permitAll()
                         .anyRequest()
                         .authenticated())

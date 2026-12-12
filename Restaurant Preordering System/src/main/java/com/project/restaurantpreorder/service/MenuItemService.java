@@ -1,11 +1,12 @@
 package com.project.restaurantpreorder.service;
 
-import com.project.restaurantpreorder.dto.request.MenuItemDTO;
+import com.project.restaurantpreorder.dto.MenuItemDTO;
 import com.project.restaurantpreorder.model.MenuItem;
 import com.project.restaurantpreorder.repository.MenuItemRepository;
 import com.project.restaurantpreorder.repository.RestaurantRepository;
-import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.stereotype.Service;
+
+import java.util.List;
 
 @Service
 public class MenuItemService {
@@ -53,5 +54,19 @@ public class MenuItemService {
             throw new RuntimeException("Can't extract account id");
         }
         return accountId;
+    }
+
+    public List<MenuItemDTO> getMenu(Long restaurantId) {
+        return menuItemRepository.getAllByRestaurant_AccountId(restaurantId)
+                .stream()
+                .map(item-> MenuItemDTO
+                        .builder()
+                        .category(item.getCategory())
+                        .description(item.getDescription())
+                        .name(item.getName())
+                        .price(item.getPrice())
+                        .veg(item.getVeg())
+                        .build())
+                .toList();
     }
 }

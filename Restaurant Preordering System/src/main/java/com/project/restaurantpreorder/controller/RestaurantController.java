@@ -1,6 +1,6 @@
 package com.project.restaurantpreorder.controller;
 
-import com.project.restaurantpreorder.dto.request.MenuItemDTO;
+import com.project.restaurantpreorder.dto.MenuItemDTO;
 import com.project.restaurantpreorder.service.MenuItemService;
 import com.project.restaurantpreorder.service.RestaurantService;
 import jakarta.servlet.http.HttpServletRequest;

@@ -1,4 +1,4 @@
-package com.project.restaurantpreorder.dto.request;
+package com.project.restaurantpreorder.dto;
 
 import lombok.*;
 import org.springframework.web.multipart.MultipartFile;

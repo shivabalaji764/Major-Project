@@ -41,6 +41,7 @@ public class AccountsController {
     @PostMapping("/login")
     public ResponseEntity<?> login(@RequestBody LoginDTO account){
         try{
+            System.out.println("login is called");
             LoginResponseDTO loginResponseDTO= accountsService.verify(account);
 
             HttpHeaders headers = new HttpHeaders();

@@ -12,7 +12,6 @@ import java.util.List;
 @NoArgsConstructor
 @AllArgsConstructor
 public class RestaurantRegistrationDTO {
-    private Long account;
     private String name;
     private String email;
     private String mobile;
